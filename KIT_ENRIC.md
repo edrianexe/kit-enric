@@ -4,7 +4,7 @@ Preparado por Adrián (edrian.exe), diciembre de 2026. Es un punto de partida pa
 
 **Cómo se usa:** deja este archivo dentro de tu carpeta de trabajo, ábrela en la pestaña Code de la app de Claude y escribe: «Lee KIT_ENRIC.md y empieza por el bloque 0». Un bloque por sesión; el siguiente, solo cuando el anterior funcione solo.
 
-**Orden:** 0 Arranque · 1 Tu arnés · 2 Modelos y cuota · 3 Facturas · 4 Correo · 5 Tu voz · 6 Rutinas y Telegram · 7 Marca · 8 Canal y competencia (8 y 8b) · 9 Vídeo · 10 n8n · 11 Otros arneses.
+**Orden:** 0 Arranque · 1 Tu arnés · 2 Modelos y cuota · 3 Facturas · 4 Correo · 5 Tu voz · 6 Rutinas y Telegram · 7 Marca · 8 Canal y competencia (8 y 8b) · 9 Vídeo (9 y 9b) · 10 n8n · 11 Otros arneses.
 
 **La regla de los datos:** los datos personales de tus clientes, solo con la IA que tiene contrato contigo (con Claude, el plan Team o la API), aunque luego otra haga una parte del trabajo con datos que no identifican a nadie.
 
@@ -466,7 +466,7 @@ No quiero copiar el sistema de nadie: quiero construir el mío poco a poco. Empi
 - **Python**: para los scripts.
 - **faster-whisper** (o Whisper): transcribe con el tiempo de cada palabra. Sirve para los subtítulos y para encontrar silencios y frases repetidas.
 - **Node.js + HyperFrames** (u otra herramienta que hoy sea mejor; compruébalo): rótulos, gráficos y montajes hechos con código, con mis colores.
-- Para el acabado a mano, el editor que ya uso (CapCut, DaVinci Resolve…).
+- Para el acabado a mano, el editor que ya uso (CapCut, DaVinci Resolve…). No hace falta conectarlo: me entregas el vídeo y los subtítulos y los abro yo (bloque 9b).
 
 Fija las versiones que funcionen y apúntalas en `09_Video/HERRAMIENTAS.md`. No actualices nada a mitad de un vídeo.
 
@@ -498,6 +498,62 @@ Solo material propio o con licencia; apunta la fuente de cada clip en la bitáco
 ## Cuándo está hecho
 
 Un vídeo corto entregado en v2 o v3 con su bitácora, y `REGLAS_VIDEO.md` con las primeras reglas salidas de mis comentarios. `/cierre`.
+
+---
+
+# BLOQUE 9b · El montaje se hace con código, no dentro de CapCut
+
+Antes de nada, lee `CLAUDE.md`, `ESTADO.md`, `REGLAS.md` y, si existen, `09_Video/HERRAMIENTAS.md` y `09_Video/REGLAS_VIDEO.md`.
+
+Quiero editar contigo sin depender de conectar ningún editor. No intentes conectarte a CapCut ni instales nada que escriba sus proyectos: CapCut no tiene conexión oficial, las que hay son de terceros, solo funcionan en una dirección y se rompen con las actualizaciones. Comprueba si eso ha cambiado y dímelo en dos líneas antes de seguir.
+
+## Fase 1 · Explícame cómo trabajas (sin instalar nada)
+
+En lenguaje llano y en menos de una pantalla:
+
+- Qué herramienta hace cada cosa: ffmpeg (cortar, unir, audio, exportar), faster-whisper (transcribir con el tiempo de cada palabra) y HyperFrames (rótulos y gráficos).
+- Que tú no ves el vídeo como yo: trabajas con la transcripción, el audio y fotogramas sueltos. Dime qué se te da bien así (cortes por texto, silencios, subtítulos, audio, rótulos, versiones) y qué no (ritmo fino, elegir música, juzgar si un plano queda bien).
+- Qué parte me toca a mí.
+
+## Fase 2 · El reparto
+
+- **Tú:** transcripción, lista de cortes, montaje, audio, subtítulos, rótulos con mi marca y, si el vídeo es largo, propuesta de clips verticales sacados de él.
+- **Yo:** apruebo la lista de cortes antes de que montes, te doy comentarios con minuto y segundo, y hago a mano el retoque final si hace falta.
+
+## Fase 3 · Qué me entregas en cada versión
+
+Dentro de `entregas/`, siempre estos cuatro archivos:
+
+1. `vN_final.mp4`: listo para subir.
+2. `vN_limpio.mp4`: el mismo montaje sin subtítulos ni rótulos encima, por si quiero retocarlo a mano.
+3. `vN.srt`: los subtítulos aparte.
+4. `vN_cortes.md`: la lista de cortes, con los tiempos del crudo y el motivo de cada uno.
+
+Los crudos no se tocan nunca. En vídeos largos trabaja con una copia ligera y exporta el final desde el crudo.
+
+## Fase 4 · Si quiero rematar a mano en mi editor
+
+- **CapCut:** arrastro `vN_limpio.mp4`, importo `vN.srt` desde el menú de subtítulos y pongo música y efectos. Compruébame dónde está esa opción en mi versión de escritorio; en el móvil no existe.
+- **DaVinci Resolve:** lo mismo. Comprueba además si mi versión deja importar una línea de tiempo (EDL o XML) para llevarme los cortes sueltos. La conexión por script solo va en la versión de pago: no me hagas pagar nada sin decírmelo antes.
+- Lo que yo cambie a mano dos vídeos seguidos te lo cuento, pasa a `REGLAS_VIDEO.md` y a partir de ahí lo haces tú.
+
+## Fase 5 · El B-roll también lo pones tú
+
+Las imágenes y clips que van encima de mi imagen mientras hablo los colocas tú; no hace falta ningún editor.
+
+- Antes de montar nada, hazme una lista: minuto, frase, qué se ve, de dónde sale el material y cuánto dura. Espera mi OK.
+- El material sale de tres sitios: mío (fotos, capturas, grabaciones), de bancos gratuitos con licencia (comprueba la licencia de cada uno) o generado con IA. Si es de pago, dime antes cuánto cuesta. Apunta la fuente de cada clip.
+- No tapes mi cara en las frases importantes y no toques el audio.
+- Tú eliges por lo que digo, no por gusto visual: las primeras veces te corregiré bastante. Empieza preguntándome cuatro cosas: qué tipo de imágenes quiero, cuánto duran, cada cuánto entra una y qué no quiero ver nunca. Guárdalo en `09_Video/REGLAS_VIDEO.md`, en un apartado «B-roll».
+- En la `BITACORA.md` de cada vídeo apunta qué B-roll pusiste, qué te corregí y por qué. Lo que te corrija dos veces pasa a ser regla.
+
+## Fase 6 · Prueba
+
+Con un crudo mío de 2 a 5 minutos: lista de cortes, mi OK, lista de B-roll, mi OK, las cuatro entregas, abro el limpio y el `.srt` en mi editor y te digo qué he tocado a mano.
+
+## Cuándo está hecho
+
+Tengo las cuatro entregas de un vídeo con su B-roll, he abierto el limpio con sus subtítulos en mi editor sin problemas, `09_Video/HERRAMIENTAS.md` dice qué hace cada herramienta y qué hago yo a mano, y `REGLAS_VIDEO.md` tiene su apartado «B-roll». `/cierre`.
 
 ---
 
